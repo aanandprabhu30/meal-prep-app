@@ -7,7 +7,7 @@ export default function MealPlanner() {
 
   const getWeekDays = (weekOffset: number) => {
     const days = []
-    const today = new Date('2025-10-20')
+    const today = new Date()
     const startOfWeek = new Date(today)
     startOfWeek.setDate(today.getDate() - today.getDay() + weekOffset * 7)
 
@@ -90,7 +90,14 @@ export default function MealPlanner() {
                   return (
                     <td key={day.toISOString()} className="p-2">
                       {recipe ? (
-                        <div className="bg-indigo-50 border border-indigo-200 rounded-lg p-3 min-w-[180px]">
+                        <div
+                          onClick={() => {
+                            if (confirm(`Remove "${recipe.name}" from ${mealType} on ${day.toLocaleDateString()}?`)) {
+                              alert('In a real app, this would remove the meal from the plan.')
+                            }
+                          }}
+                          className="bg-indigo-50 border border-indigo-200 rounded-lg p-3 min-w-[180px] cursor-pointer hover:bg-indigo-100 hover:border-indigo-300 transition-colors"
+                        >
                           <div className="flex items-start gap-2">
                             <img
                               src={recipe.image}
@@ -106,7 +113,10 @@ export default function MealPlanner() {
                           </div>
                         </div>
                       ) : (
-                        <button className="w-full min-w-[180px] h-20 border-2 border-dashed border-gray-300 rounded-lg hover:border-indigo-400 hover:bg-indigo-50 transition-colors flex items-center justify-center group">
+                        <button
+                          onClick={() => alert(`Add meal for ${mealType} on ${day.toLocaleDateString()}\n\nIn a real app, this would open a dialog to select a recipe.`)}
+                          className="w-full min-w-[180px] h-20 border-2 border-dashed border-gray-300 rounded-lg hover:border-indigo-400 hover:bg-indigo-50 transition-colors flex items-center justify-center group"
+                        >
                           <Plus className="w-5 h-5 text-gray-400 group-hover:text-indigo-600" />
                         </button>
                       )}

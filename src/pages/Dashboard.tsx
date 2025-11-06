@@ -2,7 +2,8 @@ import { TrendingUp, Target, Flame, Activity } from 'lucide-react'
 import { mockUserProfile, mockMeals, mockRecipes } from '../data/mockData'
 
 export default function Dashboard() {
-  const todaysMeals = mockMeals.filter(m => m.date === '2025-10-20')
+  const today = new Date().toISOString().split('T')[0]
+  const todaysMeals = mockMeals.filter(m => m.date === today)
   const todaysRecipes = todaysMeals.map(meal =>
     mockRecipes.find(r => r.id === meal.recipeId)!
   )
@@ -71,7 +72,7 @@ export default function Dashboard() {
               <h3 className="text-gray-600 text-sm font-medium mb-1">{stat.label}</h3>
               <div className="flex items-baseline gap-2">
                 <span className="text-2xl font-bold text-gray-800">{stat.current}</span>
-                <span className="text-sm text-gray-500">/ {stat.target}g</span>
+                <span className="text-sm text-gray-500">/ {stat.target}{stat.label === 'Calories' ? '' : 'g'}</span>
               </div>
               <div className="mt-3 w-full bg-gray-200 rounded-full h-2">
                 <div
@@ -94,7 +95,11 @@ export default function Dashboard() {
             {todaysMeals.map((meal) => {
               const recipe = mockRecipes.find(r => r.id === meal.recipeId)!
               return (
-                <div key={meal.id} className="flex items-center gap-4 p-4 bg-gray-50 rounded-lg">
+                <div
+                  key={meal.id}
+                  onClick={() => alert(`${recipe.name}\n\nIngredients:\n${recipe.ingredients.join('\n')}\n\nInstructions:\n${recipe.instructions.map((inst, i) => `${i + 1}. ${inst}`).join('\n')}`)}
+                  className="flex items-center gap-4 p-4 bg-gray-50 rounded-lg hover:bg-gray-100 cursor-pointer transition-colors border border-transparent hover:border-indigo-200"
+                >
                   <img
                     src={recipe.image}
                     alt={recipe.name}

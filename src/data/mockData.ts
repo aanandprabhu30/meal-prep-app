@@ -266,23 +266,26 @@ export const mockUserProfile: UserProfile = {
   targetFats: 80
 }
 
+// Get today's date in YYYY-MM-DD format
+const today = new Date().toISOString().split('T')[0]
+
 export const mockMeals: Meal[] = [
   {
     id: 'm1',
     recipeId: '5',
     mealType: 'Breakfast',
-    date: '2025-10-20'
+    date: today
   },
   {
     id: 'm2',
     recipeId: '1',
     mealType: 'Lunch',
-    date: '2025-10-20'
+    date: today
   },
   {
     id: 'm3',
     recipeId: '3',
     mealType: 'Dinner',
-    date: '2025-10-20'
+    date: today
   }
 ]

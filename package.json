@@ -2,7 +2,14 @@
   "name": "meal-prep-app",
   "version": "1.0.0",
   "description": "A modern meal planning and preparation application built with React, TypeScript, and Tailwind CSS",
-  "keywords": ["meal-prep", "react", "typescript", "tailwind", "nutrition", "meal-planning"],
+  "keywords": [
+    "meal-prep",
+    "react",
+    "typescript",
+    "tailwind",
+    "nutrition",
+    "meal-planning"
+  ],
   "author": "Your Name",
   "license": "MIT",
   "type": "module",
@@ -19,6 +26,7 @@
     "react-router-dom": "^6.11.2"
   },
   "devDependencies": {
+    "@types/node": "^24.10.0",
     "@types/react": "^18.2.15",
     "@types/react-dom": "^18.2.7",
     "@vitejs/plugin-react": "^4.0.3",

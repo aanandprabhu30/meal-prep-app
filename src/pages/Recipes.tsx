@@ -114,11 +114,17 @@ export default function Recipes() {
 
               {/* Actions */}
               <div className="flex gap-2">
-                <button className="flex-1 bg-indigo-600 text-white py-2 px-4 rounded-lg hover:bg-indigo-700 transition-colors font-medium flex items-center justify-center gap-2">
+                <button
+                  onClick={() => alert(`Added "${recipe.name}" to meal plan! In a real app, this would open a dialog to select which day and meal type.`)}
+                  className="flex-1 bg-indigo-600 text-white py-2 px-4 rounded-lg hover:bg-indigo-700 transition-colors font-medium flex items-center justify-center gap-2"
+                >
                   <Plus className="w-4 h-4" />
                   Add to Plan
                 </button>
-                <button className="px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors">
+                <button
+                  onClick={() => alert(`Viewing recipe: ${recipe.name}\n\nIngredients:\n${recipe.ingredients.join('\n')}\n\nInstructions:\n${recipe.instructions.map((inst, i) => `${i + 1}. ${inst}`).join('\n')}`)}
+                  className="px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors font-medium"
+                >
                   View
                 </button>
               </div>
